@@ -24,5 +24,7 @@ namespace Horj_Elisabetta_Lab2.Models
 
         public int? AuthorID { get; set; } //foreign key
         public Author? Author { get; set; } //navigation property
+
+        public ICollection<BookCategory>? BookCategories { get; set; }
     }
 }
