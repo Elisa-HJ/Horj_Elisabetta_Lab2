@@ -19,11 +19,25 @@ namespace Horj_Elisabetta_Lab2.Pages.Categories
             _context = context;
         }
 
-        public IList<Category> Category { get;set; } = default!;
+        public IList<Category> Category { get; set; } = default!;
+       
+        public Category SelectedCategory { get; set; }
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(int? id)
         {
-            Category = await _context.Category.ToListAsync();
+            Category = await _context.Category
+                .Include(c => c.BookCategories)
+                    .ThenInclude(bc => bc.Book)
+                        .ThenInclude(b => b.Author)
+                .OrderBy(c => c.CategoryName)
+                .AsNoTracking()
+                .ToListAsync();
+
+            if (id != null)
+            {
+                SelectedCategory = Category
+                    .FirstOrDefault(c => c.ID == id.Value);
+            }
         }
     }
 }
